@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidade - The Boy at the Edge of the Dreamworld</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(145deg, #7ec8ff 0%, #b0e0ff 40%, #d4f0ff 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            color: #1e3b5c;
+            line-height: 1.5;
+        }
+
+        /* Nuvens */
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 1000px;
+            box-shadow: 0 15px 30px rgba(0, 20, 40, 0.1);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: inherit;
+            border-radius: 50%;
+        }
+
+        .cloud1 {
+            width: 220px;
+            height: 80px;
+            top: 5%;
+            left: -30px;
+        }
+        .cloud1::before {
+            width: 90px;
+            height: 90px;
+            top: -40px;
+            left: 20px;
+        }
+        .cloud1::after {
+            width: 130px;
+            height: 130px;
+            top: -70px;
+            left: 70px;
+        }
+
+        .cloud2 {
+            width: 300px;
+            height: 100px;
+            top: 15%;
+            right: -20px;
+        }
+        .cloud2::before {
+            width: 120px;
+            height: 120px;
+            top: -50px;
+            left: 30px;
+        }
+        .cloud2::after {
+            width: 160px;
+            height: 160px;
+            top: -80px;
+            left: 100px;
+        }
+
+        .cloud3 {
+            width: 250px;
+            height: 90px;
+            bottom: 10%;
+            left: 5%;
+        }
+        .cloud3::before {
+            width: 100px;
+            height: 100px;
+            top: -45px;
+            left: 25px;
+        }
+        .cloud3::after {
+            width: 140px;
+            height: 140px;
+            top: -70px;
+            left: 85px;
+        }
+
+        .cloud4 {
+            width: 280px;
+            height: 95px;
+            bottom: 20%;
+            right: 2%;
+        }
+        .cloud4::before {
+            width: 110px;
+            height: 110px;
+            top: -50px;
+            left: 30px;
+        }
+        .cloud4::after {
+            width: 150px;
+            height: 150px;
+            top: -75px;
+            left: 95px;
+        }
+
+        /* Conteúdo principal */
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 42px;
+            padding: 36px 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 40, 80, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .game-title {
+            font-size: 32px;
+            font-weight: 600;
+            color: #0a3b5e;
+            text-align: center;
+            letter-spacing: -0.3px;
+            line-height: 1.2;
+            margin-bottom: 6px;
+        }
+
+        .sub {
+            text-align: center;
+            color: #2c577b;
+            font-size: 16px;
+            font-weight: 400;
+            margin-bottom: 20px;
+            border-bottom: 2px solid rgba(70, 130, 200, 0.2);
+            padding-bottom: 18px;
+        }
+
+        .last-update {
+            background: rgba(100, 160, 220, 0.15);
+            border-radius: 60px;
+            padding: 10px 18px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            color: #145a8a;
+        }
+
+        .date-badge {
+            background: white;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-weight: 500;
+            color: #0f4975;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .section {
+            margin-bottom: 24px;
+        }
+
+        .section h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0b3f62;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .section h3 span {
+            color: #3f8fd2;
+            font-size: 22px;
+        }
+
+        .section p {
+            color: #1f4970;
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 8px;
+            color: #1f4a70;
+            font-size: 15px;
+        }
+
+        .list-item .emoji {
+            font-size: 18px;
+            min-width: 26px;
+        }
+
+        .highlight {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 24px;
+            padding: 16px 20px;
+            margin: 16px 0 8px;
+            border: 1px solid white;
+            color: #0b3b5e;
+            font-weight: 500;
+        }
+
+        .footer {
+            margin-top: 36px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .contact {
+            background: white;
+            border-radius: 60px;
+            padding: 12px 24px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(70, 130, 200, 0.3);
+            box-shadow: 0 4px 12px rgba(0, 40, 70, 0.1);
+            font-size: 15px;
+        }
+
+        .contact a {
+            color: #0066aa;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #79b5ff;
+        }
+
+        .copy-btn {
+            background: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 60px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #0b3f62;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 8px 22px rgba(0, 60, 110, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            width: 100%;
+            max-width: 340px;
+            margin: 0 auto;
+        }
+
+        .copy-btn:hover {
+            background: #f0faff;
+            transform: scale(1.02);
+            box-shadow: 0 12px 28px rgba(0, 80, 140, 0.25);
+        }
+
+        .copy-btn.copied {
+            background: #daf0e4;
+            color: #136b3a;
+        }
+
+        .toast {
+            background: #1f4d7a;
+            color: white;
+            text-align: center;
+            padding: 10px 22px;
+            border-radius: 60px;
+            font-size: 14px;
+            opacity: 0;
+            transition: 0.2s;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        .watermark {
+            font-size: 13px;
+            color: #2c628b;
+            text-align: center;
+            margin-top: 12px;
+            opacity: 0.7;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px dashed rgba(100, 160, 230, 0.3);
+            margin: 24px 0 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Nuvens flutuantes -->
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+    <div class="cloud cloud4"></div>
+
+    <div class="content-wrapper">
+        <div class="card">
+            <div class="game-title">
+                ☁️ The Boy at the Edge of the Dreamworld
+            </div>
+            <div class="sub">
+                Política de Privacidade
+            </div>
+
+            <div class="last-update">
+                <span>🕊️ Atualizado em</span>
+                <span class="date-badge">04 de março de 2026</span>
+            </div>
+
+            <div class="section">
+                <h3><span>🌱</span> Introdução</h3>
+                <p>Sua privacidade é importante. Este documento explica de forma simples e clara como cuidamos dos seus dados no jogo.</p>
+            </div>
+
+            <div class="section">
+                <h3><span>📌</span> O que coletamos</h3>
+                <div class="list-item"><span class="emoji">💾</span> Progresso do jogo (salvo apenas no seu aparelho)</div>
+                <div class="list-item"><span class="emoji">⚙️</span> Preferências (idioma, som, etc.)</div>
+                <div class="list-item"><span class="emoji">📊</span> Dados anônimos de desempenho (opcional)</div>
+                <div class="highlight">
+                    ❤️ Não coletamos nome, e-mail, localização ou qualquer dado pessoal.
+                </div>
+            </div>
+
+            <div class="section">
+                <h3><span>🎯</span> Como usamos</h3>
+                <div class="list-item"><span class="emoji">✅</span> Salvar seu progresso</div>
+                <div class="list-item"><span class="emoji">✅</span> Melhorar a experiência</div>
+                <div class="list-item"><span class="emoji">✅</span> Corrigir bugs</div>
+            </div>
+
+            <div class="section">
+                <h3><span>🏠</span> Onde ficam os dados</h3>
+                <p>Tudo fica armazenado apenas no seu dispositivo. Não usamos servidores externos nem compartilhamos nada.</p>
+            </div>
+
+            <div class="section">
+                <h3><span>🔒</span> Permissões</h3>
+                <div class="list-item"><span class="emoji">📁</span> Acesso ao armazenamento (apenas para salvar/carregar o jogo)</div>
+            </div>
+
+            <div class="section">
+                <h3><span>👧</span> Crianças</h3>
+                <p>O jogo é seguro para todas as idades. Não coletamos informações de crianças.</p>
+            </div>
+
+            <div class="section">
+                <h3><span>🔄</span> Mudanças</h3>
+                <p>Esta política pode ser atualizada. A versão atual estará sempre aqui.</p>
+            </div>
+
+            <hr>
+
+            <div class="footer">
+                <div class="contact">
+                    <span>📬</span>
+                    <a href="mailto:reinaldoleal.la@gmail.com">reinaldoleal.la@gmail.com</a>
+                </div>
+
+                <button class="copy-btn" id="copyButton">
+                    <span>📋</span>
+                    <span id="buttonText">Copiar política</span>
+                </button>
+                <div id="toastMessage" class="toast">✨ Política copiada!</div>
+
+                <div class="watermark">
+                    © The Boy at the Edge of the Dreamworld
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const copyBtn = document.getElementById('copyButton');
+        const buttonText = document.getElementById('buttonText');
+        const toast = document.getElementById('toastMessage');
+
+        const fullPolicy = `POLÍTICA DE PRIVACIDADE
+THE BOY AT THE EDGE OF THE DREAMWORLD
+
+Atualizada em: 04/03/2026
+
+1. INTRODUÇÃO
+Sua privacidade é importante. Esta política explica de forma simples como lidamos com seus dados.
+
+2. DADOS COLETADOS
+- Progresso do jogo (salvo localmente no seu dispositivo)
+- Preferências (idioma, som, configurações)
+- Dados anônimos de desempenho (opcional, para melhorias)
+
+NÃO coletamos nome, e-mail, localização ou dados bancários.
+
+3. USO DOS DADOS
+- Salvar seu progresso
+- Melhorar a experiência do jogo
+- Corrigir erros e bugs
+
+4. ARMAZENAMENTO
+Todos os dados ficam apenas no seu dispositivo. Não usamos servidores nem compartilhamos informações.
+
+5. PERMISSÕES
+O jogo pode solicitar acesso ao armazenamento apenas para salvar/carregar seu progresso.
+
+6. CRIANÇAS
+O jogo é adequado para todas as idades. Não coletamos informações de crianças.
+
+7. CONTATO
+Dúvidas: reinaldoleal.la@gmail.com
+
+© 2026 The Boy at the Edge of the Dreamworld`;
+
+        copyBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(fullPolicy).then(() => {
+                copyBtn.classList.add('copied');
+                buttonText.innerHTML = '✓ Copiado';
+                toast.classList.add('show');
+
+                setTimeout(() => {
+                    copyBtn.classList.remove('copied');
+                    buttonText.innerHTML = '📋 Copiar política';
+                    toast.classList.remove('show');
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
